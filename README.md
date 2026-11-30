@@ -1,61 +1,112 @@
-# 3D Racing Game — Processing / Java
 
-A 3D racing game developed as a university computer graphics project by **Arnaud Nguyen and Raphaël Rabuteau**.
+# 3D Racing Game
 
-The project combines a Bézier-curve race track, computer-controlled cars, collisions, configurable viewpoints, a mini-map, day/night rendering and a GLSL fog effect.
+A 3D racing game developed with Java, Processing and GLSL as part of a Computer Science project at Université Paris-Saclay.
+
+The project combines 3D graphics, mathematical modeling, vehicle movement, collision detection and real-time rendering.
+
+## Screenshots
+
+### Night mode
+
+![Night gameplay](images/gameplay-night.png)
+
+### Cockpit view
+
+![Cockpit gameplay](images/gameplay-cockpit.png)
 
 ## Features
 
-- Closed 3D track generated from Bézier control points
-- Player car and three computer-controlled cars
-- Acceleration, braking, friction and collision responses
-- Two camera modes and an on-screen mini-map
-- Race timer, lap progression and position tracking
-- Day/night mode, skybox and GLSL fog shader
+- 3D racing track generated using Bézier curves
+- Vehicle acceleration, braking and friction
+- Opponent vehicles
+- Collision detection and response
+- Multiple camera perspectives
+- Day and night modes
+- GLSL fragment shader for atmospheric fog
+- Textured skybox and procedural road texture
+- Real-time minimap
+- Lap counter, timer and race ranking
+- Interactive heads-up display (HUD)
 
-## Tech stack
+## Technologies
 
-**Processing (Java mode)**, **Java**, **GLSL**, 3D geometry, `PGraphics`.
+| Technology | Purpose |
+|---|---|
+| Java | Game logic and algorithms |
+| Processing | Real-time 3D rendering |
+| GLSL | Atmospheric fog shader |
+| PGraphics | Minimap rendering |
+| OBJ / MTL | 3D vehicle model |
+| Bézier curves | Track geometry |
 
-## Running the project
+## Technical Overview
 
-1. Install [Processing](https://processing.org/download) and select **Java mode**.
-2. Open `Projet/Projet.pde` in Processing.
-3. Run the sketch. It uses `fullScreen(P3D)`, so it opens in fullscreen mode.
+### Track Generation
 
-The assets required by the sketch are stored in `Projet/data/`.
+The racing track is generated from a set of 3D Bézier control points. Each curve is sampled to create a detailed closed circuit with elevation changes.
+
+### Vehicle Movement
+
+Vehicle positions are calculated using a progress parameter along the track and a lateral offset. The movement system includes acceleration, braking, friction and collision response.
+
+### Camera System
+
+The camera follows the player's position and orientation along the track. Players can switch between different camera perspectives during the race.
+
+### Graphics and Shaders
+
+The environment uses textured skyboxes, procedural asphalt textures, dynamic lighting and a GLSL fragment shader to simulate atmospheric fog.
+
+### User Interface
+
+The game includes a real-time minimap rendered with PGraphics, alongside race information such as speed, position, lap count and elapsed time.
 
 ## Controls
 
 | Key | Action |
-| --- | --- |
-| Up arrow or W | Accelerate |
-| Down arrow or S | Brake |
-| Left / right arrows | Steer |
+|---|---|
 | C | Switch camera |
-| N | Toggle day/night |
-| B | Toggle fog |
+| N | Toggle day/night mode |
 
-Camera and day/night controls are also available through on-screen buttons.
+## Installation
 
-## Technical details
+1. Download and install [Processing](https://processing.org/download).
+2. Clone or download this repository.
+3. Open `Projet/Projet.pde` in Processing.
+4. Make sure the required assets are in the `Projet/data` folder.
+5. Click Run.
 
-The track is sampled from Bézier segments and vehicle positions are represented by distance along the sampled track and lateral offset. The fog shader computes depth-based blending, with separate day and night colors.
+## Project Structure
 
-See [`docs/technical-report.pdf`](docs/technical-report.pdf) for a French technical report.
+    3D-Racing-Game/
+    ├── Projet/
+    │   ├── Projet.pde
+    │   └── data/
+    │       ├── Car.obj
+    │       ├── Car.mtl
+    │       ├── cube.jpeg
+    │       └── monFragmentShader.glsl
+    ├── images/
+    │   ├── gameplay-night.png
+    │   └── gameplay-cockpit.png
+    ├── docs/
+    │   └── technical-report.pdf
+    └── README.md
 
-## Screenshots
+## Documentation
 
-*Add screenshots showing the actual game here (race track, cockpit view, mini-map, night mode). The skybox texture files are not gameplay screenshots.*
+The detailed technical report is available in French:
 
-## Credits and asset licensing
+[Technical Report](docs/technical-report.pdf)
 
-- **Project authors:** Arnaud Nguyen and Raphaël Rabuteau.
-- `Car.obj` / `Car.mtl`: third-party Blender model; original creator and license **not yet verified**.
-- `cube.jpeg`: skybox texture; original creator and license **not yet verified**.
+## Authors
 
-**Before publishing this repository as public:** confirm your co-author's agreement and the redistribution rights for the car model and skybox. No open-source license is assigned to this repository until rights are clarified.
+Developed as a collaborative university project at Université Paris-Saclay.
 
-## Status
+- Arnaud Nguyen
+- Raphaël Rabuteau
 
-Project files packaged for review. The sketch has **not been executed or tested** in this environment.
+## Asset Credits
+
+Third-party graphical assets remain subject to their respective licenses.
